@@ -4,9 +4,19 @@
 
 [![CI](https://github.com/NPLMSHJTR/codepulse-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/NPLMSHJTR/codepulse-rs/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/NPLMSHJTR/codepulse-rs)](https://github.com/NPLMSHJTR/codepulse-rs/releases)
+[![WASM Size](https://img.shields.io/badge/WASM-102%20KB-38bdf8.svg)](https://nplmshjtr.github.io/codepulse-rs/)
+[![Zero Dependencies](https://img.shields.io/badge/Cargo%20Deps-0%20Crates-10b981.svg)](Cargo.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Audit Any Local Project Folder 100% Offline in Browser (Rust WASM):** https://nplmshjtr.github.io/codepulse-rs/
+**Audit Any Local Project Folder 100% Offline in Browser (Zero Upload, Rust WASM):** https://nplmshjtr.github.io/codepulse-rs/
+
+<p align="center">
+  <img src="docs/assets/preview.png" alt="codepulse-rs 100% Offline Rust WebAssembly Polyglot Auditor" width="900" />
+</p>
+
+<p align="center">
+  <img src="docs/assets/cli-demo.svg" alt="codepulse-rs native CLI terminal output (0.51 ms)" width="840" />
+</p>
 
 ---
 
@@ -19,11 +29,11 @@
   - **Tech-Debt Radar**: Extracts `TODO`, `FIXME`, `HACK`, `BUG`, `XXX` directly from comments with exact `file:line`.
   - **CI Quality Gates**: Fail pull requests automatically when any file exceeds `--max-complexity <N>`.
   - **1-Click Reporting**: Terminal Table, GitHub-Flavored Markdown (`--format markdown`), JSON (`--format json`), and standalone **shields.io-style SVG badges** (`--badge pulse.svg`).
-- **Tiny Single Binary (~230 KB, 0 Crates)**: Multi-threaded via `std::thread::scope` across all CPU cores.
+- **Tiny Single Binary (~305 KB, 0 Crates)**: Multi-threaded via `std::thread::scope` across all CPU cores — self-audits 14 files across 7 languages in **0.51 ms**.
 
 ## Quick Start
 
-Download prebuilt binaries from [Releases](https://github.com/NPLMSHJTR/codepulse-rs/releases):
+Download prebuilt binaries from [Releases](https://github.com/NPLMSHJTR/codepulse-rs/releases) (Windows `.exe`, Linux, macOS Apple Silicon):
 
 ```bash
 # Audit current repository across all CPU cores
