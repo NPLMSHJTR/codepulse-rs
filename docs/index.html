@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>codepulse-rs — 纯 Rust 46 语言代码库分析 · 圈复杂度审计 · 技术债雷达</title>
+  <meta name="description" content="Ultra-fast zero-dependency pure-Rust polyglot codebase analyzer (46 languages): state-machine LOC counter, McCabe cyclomatic complexity hotspots, TODO/FIXME tech-debt radar, Markdown/JSON reports & SVG badges. Runs 100% offline in WebAssembly." />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="pulse-badge" aria-hidden="true">CP</div>
+      <div>
+        <h1>codepulse-rs <span class="rust-pill">Rust → WASM · 46 编程语言</span></h1>
+        <p class="subtitle">通用多语言状态机代码统计 · McCabe 圈复杂度热点 · TODO/FIXME 技术债雷达 · SVG 徽章生成</p>
+      </div>
+    </div>
+
+    <div class="telemetry-strip">
+      <div class="tele-pill">
+        <span class="tele-label">代码行 / 文件数</span>
+        <span id="tele-loc" class="tele-val mono">Loading .wasm…</span>
+      </div>
+      <div class="tele-pill">
+        <span class="tele-label">最高圈复杂度 / 健康评级</span>
+        <span id="tele-grade" class="tele-val mono">—</span>
+      </div>
+      <div class="tele-pill">
+        <span class="tele-label">分析耗时</span>
+        <span id="tele-ms" class="tele-val mono">—</span>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <a class="btn btn-primary" href="https://github.com/NPLMSHJTR/codepulse-rs/releases" target="_blank" rel="noopener">下载原生 CLI (Win/Mac/Linux) ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/NPLMSHJTR/codepulse-rs" target="_blank" rel="noopener">GitHub ★</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar">
+      <div class="btn-row">
+        <label class="btn btn-primary btn-sm">
+          📁 选择本地整个项目文件夹分析（纯离线不上传）
+          <input id="folder-input" type="file" webkitdirectory directory multiple hidden />
+        </label>
+        <button id="btn-demo-repo" class="btn btn-sm" type="button">🧪 载入多语言示例项目 (Rust/Py/TS/Go)</button>
+      </div>
+      <div class="btn-row">
+        <button id="btn-copy-md" class="btn btn-sm" type="button">📋 复制 Markdown 报告</button>
+        <button id="btn-dl-svg" class="btn btn-sm" type="button">🏷️ 下载 SVG 徽章</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>语言构成比例与实时 SVG 徽章预览</h2>
+        <div id="badge-preview"></div>
+      </div>
+      <div id="lang-bar" class="lang-bar"></div>
+      <div class="table-wrap">
+        <table class="data-table mono">
+          <thead>
+            <tr>
+              <th>Language</th>
+              <th>Files</th>
+              <th>Code LOC</th>
+              <th>Comments</th>
+              <th>Blanks</th>
+              <th>Max CC</th>
+              <th>Avg CC</th>
+              <th>Grade</th>
+            </tr>
+          </thead>
+          <tbody id="lang-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section class="card">
+        <div class="card-head">
+          <h2>🔥 圈复杂度热点排行 (McCabe Cyclomatic Complexity)</h2>
+          <span class="badge">A ≤ 10 · B ≤ 22 · C ≤ 38</span>
+        </div>
+        <div id="hotspots-list" class="item-list"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>🚩 技术债雷达 (TODO / FIXME / HACK / BUG)</h2>
+          <span id="debt-badge" class="badge mono">0 items</span>
+        </div>
+        <div id="debt-list" class="item-list"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>单文件即时粘贴分析（选择语言后缀即可体验状态机词法分析）</h2>
+        <div class="btn-row">
+          <input id="snippet-name" class="name-input mono" value="service/router.ts" aria-label="文件名与扩展名" />
+          <button id="btn-analyze-snippet" class="btn btn-primary btn-sm" type="button">⚡ 分析此代码</button>
+        </div>
+      </div>
+      <textarea id="snippet-code" class="code-box mono" spellcheck="false"></textarea>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

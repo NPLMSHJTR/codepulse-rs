@@ -1,0 +1,23 @@
+[package]
+name = "codepulse-rs"
+version = "1.0.0"
+edition = "2021"
+authors = ["NPLMSHJTR"]
+description = "Ultra-fast zero-dependency pure-Rust polyglot codebase analyzer (45+ languages): state-machine LOC counter, McCabe cyclomatic complexity hotspots, TODO/FIXME tech-debt radar, Markdown/JSON/SVG badges, and offline WebAssembly folder auditor."
+license = "MIT"
+repository = "https://github.com/NPLMSHJTR/codepulse-rs"
+homepage = "https://nplmshjtr.github.io/codepulse-rs/"
+
+[lib]
+name = "codepulse"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "codepulse"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = "symbols"
